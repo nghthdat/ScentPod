@@ -1,0 +1,217 @@
+{
+  "metadata": {
+    "brand": "ScentPod",
+    "updatedAt": "2026-12-03",
+    "sources": [
+      "Meta Business Suite + CSV xuất dữ liệu bài viết (Tháng 10/2026: 01/10/2026 - 31/10/2026)",
+      "Meta Business Suite (PDF) & CSV xuất dữ liệu bài đăng (Tháng 11 lũy kế: 01/11/2026 - 23/11/2026)",
+      "Threads Insights @scentpodok (Tháng 10/2026: 01/10/2026 - 31/10/2026)",
+      "Threads Insights @scentpodok (90 ngày qua: 24/08/2026 - 21/11/2026)"
+    ],
+    "dataIntegrityNotes": [
+      "Facebook 'Người xem' (unique viewers) và 'Lượt xem' (views) là hai thước đo khác nhau; không dùng thay thế cho nhau.",
+      "Số liệu CSV bài đăng Facebook ghi 'Ngày = Trọn đời' (lifetime cumulative), khác định nghĩa và khung thời gian so với tổng Meta theo kỳ nên không cộng gộp trực tiếp.",
+      "Báo cáo Facebook tháng 11 chỉ tính lũy kế từ 01/11 đến 23/11/2026, KHÔNG phải kết quả trọn tháng 01-30/11.",
+      "Mục 'Đối tượng tiềm năng trong quảng cáo' (74,1 - 87,2 triệu tại Việt Nam) là quy mô thị trường quảng cáo ước tính của Meta, KHÔNG phải nhân khẩu học của người xem hay người theo dõi Fanpage thực tế."
+    ]
+  },
+  "facebookInsights": {
+    "october_2026": {
+      "period": "2026-10-01 to 2026-10-31",
+      "isFullMonth": true,
+      "overviewMeta": {
+        "views": { "value": 775, "changeDisplay": "+15,4K%" },
+        "viewers": { "value": 57, "changeDisplay": "+2,8K%" },
+        "interactions": { "value": 82, "changeDisplay": "+100%" },
+        "pageVisits": { "value": 400, "changeDisplay": "+9,9K%" },
+        "linkClicks": { "value": 14, "changeDisplay": "+100%" },
+        "followsInPeriod": { "value": 10, "changeDisplay": "+100%" },
+        "audienceFollowersDisplayed": 72,
+        "followerDemographicsUnlocked": false,
+        "followerDemographicsReason": "Meta chưa mở dữ liệu tuổi, giới tính, thành phố vì chưa đạt ngưỡng 100 người theo dõi không phải bạn bè."
+      },
+      "publishedContentMeta": {
+        "totalPosts": 24,
+        "imagePosts": 19,
+        "linkPosts": 5,
+        "stories": 0
+      },
+      "performanceByFormatMeta": {
+        "views": {
+          "total": 775,
+          "image": { "count": 561, "sharePercent": 72.4 },
+          "link": { "count": 121, "sharePercent": 15.6 },
+          "multiImage": { "count": 81, "sharePercent": 10.5 },
+          "other": { "count": 12, "sharePercent": 1.5 }
+        },
+        "interactions": {
+          "total": 82,
+          "image": { "count": 65, "sharePercent": 79.3 },
+          "multiImage": { "count": 9, "sharePercent": 11.0 },
+          "link": { "count": 8, "sharePercent": 9.8 }
+        },
+        "note": "Dữ liệu nguồn không xác nhận số bài 'nhiều ảnh' được tính như một định dạng xuất bản riêng nên không tính trung bình lượt xem/bài cho nhóm này."
+      },
+      "csvLifetimePosts": {
+        "postCount": 24,
+        "scope": "Lifetime cumulative until export",
+        "totals": {
+          "views": 1022,
+          "reactionsCommentsShares": 137,
+          "postLinkClicks": 20,
+          "totalClicks": 64
+        },
+        "topPosts": [
+          { "publishedDate": "2026-10-21", "format": "Ảnh", "views": 95, "interactions": 11, "clicks": 7 },
+          { "publishedDate": "2026-10-31", "format": "Ảnh", "views": 86, "interactions": 10, "clicks": 14 },
+          { "publishedDate": "2026-10-26", "format": "Ảnh", "views": 68, "interactions": 9, "clicks": 10 },
+          { "publishedDate": "2026-10-18", "format": "Ảnh", "views": 67, "interactions": 8, "clicks": 4 },
+          { "publishedDate": "2026-10-16", "format": "Ảnh", "views": 57, "interactions": 6, "clicks": 1 }
+        ]
+      }
+    },
+    "november_partial_2026": {
+      "period": "2026-11-01 to 2026-11-23",
+      "isFullMonth": false,
+      "overviewMeta": {
+        "views": { "value": 803, "changeDisplay": "+47,3%" },
+        "viewers": { "value": 74, "changeDisplay": "+51,0%" },
+        "interactions": { "value": 147, "changeDisplay": "+141,0%" },
+        "follows": { "value": 105, "changeDisplay": "+1,4K%" },
+        "pageVisits": { "value": 235, "changeDisplay": "-9,6%" },
+        "linkClicks": { "value": 9, "changeDisplay": "-30,8%" },
+        "spikeObservation": "Biểu đồ có đột biến lớn khoảng 22-23/11; không đủ dữ liệu để quy toàn bộ tăng trưởng cho một bài đăng hay chiến dịch cụ thể."
+      },
+      "publishedContentMeta": {
+        "imagePosts": 8,
+        "stories": 0,
+        "changeDisplay": "-42,9%",
+        "note": "Không nên hiểu 8 bài ảnh là toàn bộ nội dung đã tạo ra 803 lượt xem."
+      },
+      "performanceByFormatMeta": {
+        "views": {
+          "total": 803,
+          "image": { "count": 475, "sharePercent": 59.2 },
+          "multiImage": { "count": 303, "sharePercent": 37.7 },
+          "link": { "count": 21, "sharePercent": 2.6 },
+          "other": { "count": 4, "sharePercent": 0.5 }
+        },
+        "interactions": {
+          "total": 147,
+          "image": { "count": 85, "sharePercent": 57.8 },
+          "multiImage": { "count": 52, "sharePercent": 35.4 },
+          "link": { "count": 10, "sharePercent": 6.8 }
+        }
+      },
+      "csvLifetimePosts": {
+        "postCount": 8,
+        "dateRange": "2026-11-02 to 2026-11-21",
+        "scope": "Lifetime cumulative until export",
+        "totals": {
+          "views": 519,
+          "reactionsCommentsShares": 86,
+          "totalClicks": 39
+        },
+        "topPosts": [
+          { "rank": 1, "titleSnippet": "Có những góc nhỏ trong nhà mà", "views": 86 },
+          { "rank": 2, "titleSnippet": "LỘ DIỆN 3 \"CHIẾN THẦN\" BÓC PHỐT", "views": 86 },
+          { "rank": 3, "titleSnippet": "Chỉ còn 36H: Kể chuyện đêm khuya -", "views": 84 },
+          { "rank": 4, "titleSnippet": "2h sáng, deadline dí ngang ngược, ly cà", "views": 69 },
+          { "rank": 5, "titleSnippet": "Có bao giờ bạn thắp một hũ", "views": 57 }
+        ]
+      }
+    },
+    "metaEstimatedPotentialAdAudience": {
+      "isActualAudience": false,
+      "estimatedSize": "74.1M - 87.2M",
+      "country": "Việt Nam (100%)",
+      "genderPercent": { "female": 51.5, "male": 48.5 },
+      "topCitiesPercent": {
+        "TP. Hồ Chí Minh": 20.2,
+        "Hà Nội": 14.4,
+        "Đà Nẵng": 3.0,
+        "Buôn Ma Thuột": 2.1,
+        "Biên Hòa": 2.0
+      }
+    }
+  },
+  "threadsInsights": {
+    "account": "@scentpodok",
+    "october_2026": {
+      "period": "2026-10-01 to 2026-10-31",
+      "summary": {
+        "views": 920,
+        "viewers": 760,
+        "followerViewers": 0,
+        "nonFollowerViewers": 760,
+        "netFollowers": 0,
+        "interactions": 12
+      },
+      "topInterests": {
+        "Book Threads": 25,
+        "Food Threads": 24,
+        "Coffee Threads": 15,
+        "Mom Threads": 14,
+        "Travel Threads": 11
+      },
+      "peakHoursUTC7": [
+        { "day": "Saturday", "window": "10 PM - 1 AM", "viewers": 638 },
+        { "day": "Friday", "window": "1 PM - 4 PM", "viewers": 628 },
+        { "day": "Thursday", "window": "1 PM - 4 PM", "viewers": 596 }
+      ]
+    },
+    "ninetyDays_2026": {
+      "period": "2026-08-24 to 2026-11-21",
+      "summary": {
+        "views": 2678,
+        "viewers": 2127,
+        "followerViewers": 1,
+        "nonFollowerViewers": 2126,
+        "netFollowers": 1,
+        "netFollowersChange": "+100%",
+        "interactions": 38
+      },
+      "topCountriesPercent": {
+        "Việt Nam": 95.29,
+        "Hợp chủng quốc Hoa Kỳ": 0.9,
+        "Úc": 0.6,
+        "Hàn Quốc": 0.5,
+        "Đài Loan": 0.45
+      },
+      "topCitiesPercent": {
+        "Thành phố Hồ Chí Minh": 33.38,
+        "Hà Nội": 11.03,
+        "Đà Nẵng": 4.16,
+        "Phúc Lý, Ha Noi, Vietnam": 3.61,
+        "Phùng Khoang, Ha Noi, Vietnam": 2.96
+      },
+      "ageDistributionPercent": {
+        "13-17": 0.3,
+        "18-24": 42.71,
+        "25-34": 47.77,
+        "35-44": 7.22,
+        "45-54": 1.4,
+        "55-64": 0.25,
+        "65+": 0.35
+      },
+      "genderDistributionPercent": {
+        "Nữ": 71.78,
+        "Nam": 13.38,
+        "Khác": 14.84
+      },
+      "topInterests": {
+        "Food Threads": 34,
+        "Book Threads": 27,
+        "Coffee Threads": 20,
+        "Mom Threads": 19,
+        "Makeup Threads": 15
+      },
+      "peakHoursUTC7": [
+        { "day": "Friday", "window": "1 PM - 4 PM", "viewers": 628 },
+        { "day": "Thursday", "window": "1 PM - 4 PM", "viewers": 596 },
+        { "day": "Wednesday", "window": "1 PM - 4 PM", "viewers": 594 }
+      ]
+    }
+  }
+}
+

@@ -5,6 +5,8 @@
 > **Thời điểm thẩm định & cập nhật:** Tháng 11–12/2026  
 > **Trạng thái:** ✅ Đã đóng gói hoàn chỉnh, 25/25 automated tests PASS (100%), tích hợp dữ liệu truyền thông thực tế Facebook & Threads Insights, sẵn sàng chạy thử cục bộ (Zero-config).
 
+> **📂 THƯ MỤC NỘP BÀI TỔNG HỢP CHO GIẢNG VIÊN:** Xem toàn bộ PDF Báo cáo, Dashboard dữ liệu Facebook/Threads, JSON chuẩn hóa và các gói `.zip` AI Agent/Skills tại **[`Bao-cao-ck-ScentPod/`](./Bao-cao-ck-ScentPod/)**.
+
 ---
 
 ## 📌 MỤC LỤC NHANH
