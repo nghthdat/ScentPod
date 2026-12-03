@@ -31,3 +31,4 @@ npm start    # Khởi chạy website tại http://localhost:3100
 ```
 
 > **Ghi chú:** Bản gốc định dạng Markdown (`.md`) và Word (`.docx`) vẫn được lưu đầy đủ tại thư mục gốc và `docs/ai-report/` để phục vụ chỉnh sửa khi cần.
+
