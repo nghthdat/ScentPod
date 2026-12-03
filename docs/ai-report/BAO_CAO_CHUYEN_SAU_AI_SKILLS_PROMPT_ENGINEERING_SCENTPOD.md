@@ -3,8 +3,8 @@
 * **Đơn vị thực hiện**: Nhóm Dự án ScentPod
 * **Môn học**: Phát triển Hệ thống Thương mại Điện tử / Ứng dụng Trí tuệ Nhân tạo
 * **Phiên bản tài liệu**: 3.0 (Rigorous Academic Edition - Chuẩn hóa Thực nghiệm & Phân định Khái niệm)
-* **Thời điểm thẩm định & kiểm thử thực nghiệm**: 23/11/2026
-* **Cơ sở dữ liệu đối soát**: Toàn bộ mã nguồn, dữ liệu danh mục JSON, kịch bản kiểm thử hồi quy 18 ca, dữ liệu benchmark 150 mẫu đo đạc và nhật ký phiên làm việc (Transcript Logs) trong Google Antigravity.
+* **Thời điểm thẩm định & cập nhật dữ liệu**: 23/11/2026 (bổ sung kiểm thử 25 ca & dữ liệu truyền thông thực tế 03/12/2026)
+* **Cơ sở dữ liệu đối soát**: Toàn bộ mã nguồn, dữ liệu danh mục JSON (`data/catalog.json`), dữ liệu truyền thông thực tế (`data/social_insights.json`), kịch bản kiểm thử hồi quy, dữ liệu benchmark 150 mẫu đo đạc và nhật ký phiên làm việc (Transcript Logs) trong Google Antigravity.
 
 ---
 
@@ -45,6 +45,7 @@
    - 9.3. Benchmark thống kê 30 lần chạy/kịch bản (Mean, Median, p95, p99)
    - 9.4. Đánh giá tính chính xác dữ liệu và giải trừ nguy cơ ảo giác (Hallucination)
    - 9.5. Bảo mật dữ liệu cá nhân (PII) và kiểm soát gửi lặp (Concurrency Lock)
+   - 9.6. Đối chiếu dữ liệu truyền thông thực tế đa kênh (Facebook & Threads Insights, 08–11/2026)
 10. [Giai Đoạn 8: Kịch Bản Thuyết Trình Bảo Vệ (5–7 Phút) & Bộ Câu Hỏi Phản Biện Chuyên Sâu](#10-giai-đoạn-8-kịch-bản-thuyết-trình-bảo-vệ-57-phút--bộ-câu-hỏi-phản-biện-chuyên-sâu)
 11. [Danh Mục Tài Liệu Tham Khảo](#11-danh-mục-tài-liệu-tham-khảo)
 
@@ -708,6 +709,20 @@ Dữ liệu chi tiết được lưu trữ tại `docs/ai-report/benchmark_resul
 2. **Khóa chống tấn công gửi lặp (In-flight Concurrency Lock)**:
    - Quản lý trạng thái thông qua biến `activeRequests` kiểu Set. Nếu một session đang trong quá trình gửi mail mà tiếp tục gửi request mới, server lập tức từ chối và trả về mã lỗi **HTTP 429**.
    - Khóa được giải phóng trong khối lệnh `finally`, triệt tiêu hoàn toàn nguy cơ tắc nghẽn luồng xử lý (Deadlock).
+
+### 9.6. Đối Chiếu Dữ Liệu Truyền Thông Thực Tế Đa Kênh (Facebook & Threads Insights, 08–11/2026)
+
+Nhóm đã trích xuất và lưu trữ chuẩn hóa dữ liệu từ 4 báo cáo Meta Business Suite và Threads Insights (`@scentpodok`) tại [`data/social_insights.json`](./data/social_insights.json) (đồng thời giữ nguyên ranh giới định nghĩa số liệu giữa Meta theo kỳ, CSV trọn đời và tệp quảng cáo tiềm năng):
+
+| Kênh & Giai đoạn | Chỉ số cốt lõi thực tế | Phân tích nhân khẩu học / Chủ đề nổi bật | Liên hệ trực tiếp tới Thiết kế AI & Website |
+| :--- | :--- | :--- | :--- |
+| **Facebook Fanpage**<br>*(01–31/10/2026, trọn tháng)* | 775 lượt xem; 57 người xem; 82 tương tác; 400 truy cập; 14 click liên kết; 10 lượt theo dõi (72 người theo dõi ở tab Đối tượng). 24 bài (19 ảnh, 5 liên kết). | Ảnh đóng góp 72,4% lượt xem (561) và 79,3% tương tác (65). Top bài CSV trọn đời đạt 57–95 lượt xem. | Chưa đủ 100 người theo dõi không phải bạn bè nên Meta chưa mở nhân khẩu học Fanpage; không dùng tệp quảng cáo ước tính (74,1–87,2 triệu) làm số liệu khách hàng thực tế. |
+| **Facebook Fanpage**<br>*(01–23/11/2026, lũy kế chưa hết tháng)* | 803 lượt xem (+47,3%); 74 người xem (+51,0%); 147 tương tác (+141,0%); 105 lượt theo dõi (+1,4K%); 235 truy cập (-9,6%); **9 click liên kết (-30,8%)**. | 8 bài ảnh (-42,9%); đột biến cuối kỳ 22–23/11. Top CSV: *"Có những góc nhỏ trong nhà mà"* (86), *"LỘ DIỆN 3 'CHIẾN THẦN' BÓC PHỐT"* (86), *"Chỉ còn 36H: Kể chuyện đêm khuya"* (84), *"2h sáng, deadline dí ngang ngược..."* (69). | Lượt xem và tương tác tăng mạnh nhưng **click liên kết giảm -30,8%**, củng cố yêu cầu giữ chân và chuyển đổi nhanh ngay khi khách vào web bằng **AI Shopping Assistant** và form yêu cầu mua hàng tinh gọn. |
+| **Threads `@scentpodok`**<br>*(01–31/10/2026)* | 920 lượt xem; 760 người xem (0 follower, 760 non-follower); 0 theo dõi thực; 12 tương tác. | Việt Nam 95,29%; TP.HCM 33,38%, Hà Nội 11,03%, Đà Nẵng 4,16%, Phúc Lý (Hà Nội) 3,61%, Phùng Khoang (Hà Nội) 2,96%. | Xác thực phân khúc sinh viên và người trẻ tại các khu vực đô thị lớn và cụm trường đại học. |
+| **Threads `@scentpodok`**<br>*(24/08–21/11/2026, 90 ngày)* | 2.678 lượt xem; 2.127 người xem (2.126 chưa theo dõi); +1 theo dõi thực; 38 tương tác. | **18–24 tuổi (42,71%) & 25–34 tuổi (47,77%)** (tổng **90,48%**); **Nữ 71,78%**; quan tâm **Food (34), Book (27), Coffee (20), Mom (19), Makeup (15)**; giờ vàng T4–T6 (13h–16h). | Chứng minh thực nghiệm cho **System Persona** & từ điển **NLP Slot-filling** xoay quanh học tập, đọc sách, cà phê đêm khuya và mùi hương cho người trẻ. |
+
+> [!NOTE]
+> *Ghi chú cập nhật kiểm thử phần mềm (24/11–03/12/2026)*: Sau phiên bản benchmark ngày 23/11 (18/18 tests), bộ kiểm thử mở rộng lên **25 ca** (17 ca `test_ai_shopping_assistant.js` bổ sung xử lý `90.000đ` vs `90k`, `lastRecommendedProductId`, lệnh thêm giỏ văn bản + 8 ca `test_purchase_request.js`) và đều đạt **25/25 PASS (100%)** khi chạy lại bằng `npm test`.
 
 ---
 

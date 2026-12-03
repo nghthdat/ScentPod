@@ -228,8 +228,8 @@
 <li><strong>Đơn vị thực hiện</strong>: Nhóm Dự án ScentPod</li>
 <li><strong>Môn học</strong>: Phát triển Hệ thống Thương mại Điện tử / Ứng dụng Trí tuệ Nhân tạo</li>
 <li><strong>Phiên bản tài liệu</strong>: 3.0 (Rigorous Academic Edition - Chuẩn hóa Thực nghiệm &amp; Phân định Khái niệm)</li>
-<li><strong>Thời điểm thẩm định &amp; kiểm thử thực nghiệm</strong>: 23/11/2026</li>
-<li><strong>Cơ sở dữ liệu đối soát</strong>: Toàn bộ mã nguồn, dữ liệu danh mục JSON, kịch bản kiểm thử hồi quy 18 ca, dữ liệu benchmark 150 mẫu đo đạc và nhật ký phiên làm việc (Transcript Logs) trong Google Antigravity.</li>
+<li><strong>Thời điểm thẩm định &amp; cập nhật dữ liệu</strong>: 23/11/2026 (bổ sung kiểm thử 25 ca &amp; dữ liệu truyền thông thực tế 03/12/2026)</li>
+<li><strong>Cơ sở dữ liệu đối soát</strong>: Toàn bộ mã nguồn, dữ liệu danh mục JSON (<code>data/catalog.json</code>), dữ liệu truyền thông thực tế (<code>data/social_insights.json</code>), kịch bản kiểm thử hồi quy, dữ liệu benchmark 150 mẫu đo đạc và nhật ký phiên làm việc (Transcript Logs) trong Google Antigravity.</li>
 </ul>
 <p>---</p>
 <h2>MỤC LỤC TỔNG QUAN</h2>
@@ -277,6 +277,7 @@
 <li>9.3. Benchmark thống kê 30 lần chạy/kịch bản (Mean, Median, p95, p99)</li>
 <li>9.4. Đánh giá tính chính xác dữ liệu và giải trừ nguy cơ ảo giác (Hallucination)</li>
 <li>9.5. Bảo mật dữ liệu cá nhân (PII) và kiểm soát gửi lặp (Concurrency Lock)</li>
+<li>9.6. Đối chiếu dữ liệu truyền thông thực tế đa kênh (Facebook &amp; Threads Insights, 08–11/2026)</li>
 </ul>
 <p>10. <a href="#10-giai-đoạn-8-kịch-bản-thuyết-trình-bảo-vệ-57-phút--bộ-câu-hỏi-phản-biện-chuyên-sâu" target="_blank">Giai Đoạn 8: Kịch Bản Thuyết Trình Bảo Vệ (5–7 Phút) &amp; Bộ Câu Hỏi Phản Biện Chuyên Sâu</a></p>
 <p>11. <a href="#11-danh-mục-tài-liệu-tham-khảo" target="_blank">Danh Mục Tài Liệu Tham Khảo</a></p>
@@ -936,6 +937,17 @@
 <li>Quản lý trạng thái thông qua biến <code>activeRequests</code> kiểu Set. Nếu một session đang trong quá trình gửi mail mà tiếp tục gửi request mới, server lập tức từ chối và trả về mã lỗi <strong>HTTP 429</strong>.</li>
 <li>Khóa được giải phóng trong khối lệnh <code>finally</code>, triệt tiêu hoàn toàn nguy cơ tắc nghẽn luồng xử lý (Deadlock).</li>
 </ul>
+<h3>9.6. Đối Chiếu Dữ Liệu Truyền Thông Thực Tế Đa Kênh (Facebook &amp; Threads Insights, 08–11/2026)</h3>
+<p>Nhóm đã trích xuất và lưu trữ chuẩn hóa dữ liệu từ 4 báo cáo Meta Business Suite và Threads Insights (<code>@scentpodok</code>) tại <a href="./data/social_insights.json" target="_blank"><code>data/social_insights.json</code></a> (đồng thời giữ nguyên ranh giới định nghĩa số liệu giữa Meta theo kỳ, CSV trọn đời và tệp quảng cáo tiềm năng):</p>
+<div class="table-container"><table>
+<thead><tr><th>Kênh &amp; Giai đoạn</th><th>Chỉ số cốt lõi thực tế</th><th>Phân tích nhân khẩu học / Chủ đề nổi bật</th><th>Liên hệ trực tiếp tới Thiết kế AI &amp; Website</th></tr></thead><tbody>
+<tr><td><strong>Facebook Fanpage</strong>&lt;br&gt;<em>(01–31/10/2026, trọn tháng)</em></td><td>775 lượt xem; 57 người xem; 82 tương tác; 400 truy cập; 14 click liên kết; 10 lượt theo dõi (72 người theo dõi ở tab Đối tượng). 24 bài (19 ảnh, 5 liên kết).</td><td>Ảnh đóng góp 72,4% lượt xem (561) và 79,3% tương tác (65). Top bài CSV trọn đời đạt 57–95 lượt xem.</td><td>Chưa đủ 100 người theo dõi không phải bạn bè nên Meta chưa mở nhân khẩu học Fanpage; không dùng tệp quảng cáo ước tính (74,1–87,2 triệu) làm số liệu khách hàng thực tế.</td></tr>
+<tr><td><strong>Facebook Fanpage</strong>&lt;br&gt;<em>(01–23/11/2026, lũy kế chưa hết tháng)</em></td><td>803 lượt xem (+47,3%); 74 người xem (+51,0%); 147 tương tác (+141,0%); 105 lượt theo dõi (+1,4K%); 235 truy cập (-9,6%); <strong>9 click liên kết (-30,8%)</strong>.</td><td>8 bài ảnh (-42,9%); đột biến cuối kỳ 22–23/11. Top CSV: <em>&quot;Có những góc nhỏ trong nhà mà&quot;</em> (86), <em>&quot;LỘ DIỆN 3 'CHIẾN THẦN' BÓC PHỐT&quot;</em> (86), <em>&quot;Chỉ còn 36H: Kể chuyện đêm khuya&quot;</em> (84), <em>&quot;2h sáng, deadline dí ngang ngược...&quot;</em> (69).</td><td>Lượt xem và tương tác tăng mạnh nhưng <strong>click liên kết giảm -30,8%</strong>, củng cố yêu cầu giữ chân và chuyển đổi nhanh ngay khi khách vào web bằng <strong>AI Shopping Assistant</strong> và form yêu cầu mua hàng tinh gọn.</td></tr>
+<tr><td><strong>Threads <code>@scentpodok</code></strong>&lt;br&gt;<em>(01–31/10/2026)</em></td><td>920 lượt xem; 760 người xem (0 follower, 760 non-follower); 0 theo dõi thực; 12 tương tác.</td><td>Việt Nam 95,29%; TP.HCM 33,38%, Hà Nội 11,03%, Đà Nẵng 4,16%, Phúc Lý (Hà Nội) 3,61%, Phùng Khoang (Hà Nội) 2,96%.</td><td>Xác thực phân khúc sinh viên và người trẻ tại các khu vực đô thị lớn và cụm trường đại học.</td></tr>
+<tr><td><strong>Threads <code>@scentpodok</code></strong>&lt;br&gt;<em>(24/08–21/11/2026, 90 ngày)</em></td><td>2.678 lượt xem; 2.127 người xem (2.126 chưa theo dõi); +1 theo dõi thực; 38 tương tác.</td><td><strong>18–24 tuổi (42,71%) &amp; 25–34 tuổi (47,77%)</strong> (tổng <strong>90,48%</strong>); <strong>Nữ 71,78%</strong>; quan tâm <strong>Food (34), Book (27), Coffee (20), Mom (19), Makeup (15)</strong>; giờ vàng T4–T6 (13h–16h).</td><td>Chứng minh thực nghiệm cho <strong>System Persona</strong> &amp; từ điển <strong>NLP Slot-filling</strong> xoay quanh học tập, đọc sách, cà phê đêm khuya và mùi hương cho người trẻ.</td></tr>
+</tbody></table></div>
+<div class="alert alert-note"><p></p></div>
+<div class="alert alert-info"><p><em>Ghi chú cập nhật kiểm thử phần mềm (24/11–03/12/2026)</em>: Sau phiên bản benchmark ngày 23/11 (18/18 tests), bộ kiểm thử mở rộng lên <strong>25 ca</strong> (17 ca <code>test_ai_shopping_assistant.js</code> bổ sung xử lý <code>90.000đ</code> vs <code>90k</code>, <code>lastRecommendedProductId</code>, lệnh thêm giỏ văn bản + 8 ca <code>test_purchase_request.js</code>) và đều đạt <strong>25/25 PASS (100%)</strong> khi chạy lại bằng <code>npm test</code>.</p></div>
 <p>---</p>
 <h2>10. GIAI ĐOẠN 8: KỊCH BẢN THUYẾT TRÌNH BẢO VỆ (5–7 PHÚT) &amp; BỘ CÂU HỎI PHẢN BIỆN CHUYÊN SÂU</h2>
 <h3>10.1. Kịch Bản Thuyết Trình Bảo Vệ Đồ Án (5–7 Phút)</h3>

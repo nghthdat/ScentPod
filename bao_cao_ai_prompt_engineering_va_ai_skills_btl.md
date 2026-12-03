@@ -3,9 +3,9 @@
 
 * **Đơn vị thực hiện**: Nhóm Nghiên cứu & Phát triển Dự án ScentPod
 * **Môn học**: Phát triển Hệ thống Thương mại Điện tử / Ứng dụng Trí tuệ Nhân tạo trong Kinh doanh
-* **Cơ sở thực nghiệm**: Toàn bộ mã nguồn ScentPod, dữ liệu danh mục JSON (SSOT), bộ kiểm thử tự động 25 tests, nhật ký Antigravity Transcript Logs
-* **Ngày hoàn thiện thẩm định**: 24/11/2026
-* **Phiên bản tài liệu**: Chuyên đề Toàn diện (Academic Comprehensive Edition)
+* **Cơ sở thực nghiệm**: Toàn bộ mã nguồn ScentPod, dữ liệu danh mục JSON (SSOT), bộ kiểm thử tự động 25 tests, nhật ký Antigravity Transcript Logs và dữ liệu truyền thông đa kênh (`data/social_insights.json` — Meta Business Suite & Threads Insights 08–11/2026)
+* **Ngày hoàn thiện & cập nhật**: 03/12/2026
+* **Phiên bản tài liệu**: Chuyên đề Toàn diện (Academic Comprehensive Edition — Cập nhật Dữ liệu Thực tế Đa kênh)
 
 ---
 
@@ -30,6 +30,7 @@
    - 4.2. Khắc phục 3 Tình huống Thử thách của Trợ lý AI (90.000đ vs 90k, Contextual Memory, Text-based Cart Command)
    - 4.3. Kiểm chứng Chuỗi Giỏ hàng -> Yêu cầu Mua hàng (Chính sách Ship 15k khi mua từ 2 hũ)
    - 4.4. Kiểm chứng Webhook n8n Cloud và Phân định Mock Data vs Live Webhook
+   - 4.5. Đối chiếu Dữ liệu Truyền thông Thực tế Đa kênh (Facebook & Threads Insights 08–11/2026)
 5. [ĐÁNH GIÁ, BÀI HỌC KINH NGHIỆM & HƯỚNG PHÁT TRIỂN](#5-đánh-giá-bài-học-kinh-nghiệm--hướng-phát-triển)
 6. [DANH MỤC TÀI LIỆU THAM KHẢO HỌC THUẬT](#6-danh-mục-tài-liệu-tham-khảo-học-thuật)
 
@@ -449,6 +450,43 @@ Trong quá trình đánh giá thực nghiệm, 3 tình huống thử thách quan
 - **Giải pháp triển khai**:
   - Cập nhật giao diện `trac-nghiem.html` hiển thị chẩn đoán kỹ thuật chi tiết và các bước kích hoạt workflow trên n8n Cloud editor (gạt công tắc Inactive sang Active).
   - Tích hợp chế độ **Demo Mock** độc lập với 5 câu hỏi bản quyền về thương hiệu ScentPod, cho phép kiểm thử toàn bộ trải nghiệm người dùng, tính điểm và hiển thị giải thích đáp án ngay cả khi không có kết nối internet ngoại vi.
+
+---
+
+### 4.5. Đối Chiếu Dữ Liệu Truyền Thông Thực Tế Đa Kênh (Facebook & Threads Insights, 08–11/2026)
+
+Để bảo đảm các thiết kế **System Persona**, bộ từ khóa **NLP Slot-filling** và luồng chuyển đổi trên website không dựa trên giả định chủ quan, nhóm đã tổng hợp và chuẩn hóa toàn bộ báo cáo hiệu quả thực tế từ **Meta Business Suite (Facebook Fanpage)** và **Threads Insights (`@scentpodok`)** vào tệp [`data/social_insights.json`](./data/social_insights.json).
+
+#### 4.5.1. Tổng hợp Dữ liệu Kênh Facebook (Meta Business Suite + CSV Bài viết)
+
+| Chỉ số Meta theo kỳ | Tháng 10/2026 (01–31/10, trọn tháng) | Tháng 11/2026 (01–23/11, lũy kế chưa hết tháng) | Ghi chú phương pháp & liêm chính dữ liệu |
+| :--- | :---: | :---: | :--- |
+| **Lượt xem (Views)** | **775** (+15,4K%) | **803** (+47,3%) | Thước đo số lần hiển thị/xem khác với số *Người xem*. |
+| **Người xem (Viewers)** | **57** (+2,8K%) | **74** (+51,0%) | Không dùng thay thế cho chỉ số Lượt xem. |
+| **Tương tác nội dung** | **82** (+100%) | **147** (+141,0%) | Tháng 10: Ảnh 65 (79,3%), Nhiều ảnh 9, Liên kết 8. Tháng 11: Ảnh 85 (57,8%), Nhiều ảnh 52, Liên kết 10. |
+| **Lượt truy cập trang** | **400** (+9,9K%) | **235** (-9,6%) | Giảm nhẹ so với kỳ tham chiếu Meta trong giai đoạn 01–23/11. |
+| **Click liên kết** | **14** (+100%) | **9** (-30,8%) | Điểm nghẽn chuyển đổi cần theo dõi sát dù lượt xem tăng. |
+| **Lượt theo dõi** | **10** (+100%; Tổng đối tượng hiển thị: 72) | **105** (+1,4K%) | Đột biến tập trung cuối kỳ (22–23/11); Meta chưa mở nhân khẩu học người theo dõi thực tế tháng 10 do chưa đạt 100 người theo dõi không phải bạn bè. |
+| **Cơ cấu bài đã đăng** | **24 bài** (19 Ảnh, 5 Liên kết, 0 Tin) | **8 bài ảnh** (-42,9%, 0 Tin) | Báo cáo CSV ghi "Ngày = Trọn đời" (Tháng 10: 1.022 xem / 137 tương tác / 20 click liên kết bài / 64 tổng click; Tháng 11 đến 21/11: 519 xem / 86 tương tác / 39 click) **không cộng gộp** vào tổng Meta theo kỳ. |
+
+* **Phân định đối tượng thực tế vs. Đối tượng quảng cáo tiềm năng**: Mục *"Đối tượng tiềm năng trong quảng cáo"* hiển thị quy mô **74,1 – 87,2 triệu** tại Việt Nam (Nữ 51,5% / Nam 48,5%; TP.HCM 20,2%, Hà Nội 14,4%, Đà Nẵng 3,0%, Buôn Ma Thuột 2,1%, Biên Hòa 2,0%). Đây là quy mô thị trường quảng cáo ước tính của Meta, **không phải** cơ cấu nhân khẩu học của 72 người theo dõi hay 74 người xem Fanpage thực tế.
+* **Các chủ đề bài đăng nổi bật trong CSV (02–21/11/2026)**: *"Có những góc nhỏ trong nhà mà"* (86 xem), *"LỘ DIỆN 3 'CHIẾN THẦN' BÓC PHỐT"* (86 xem), *"Chỉ còn 36H: Kể chuyện đêm khuya -"* (84 xem), *"2h sáng, deadline dí ngang ngược, ly cà..."* (69 xem), *"Có bao giờ bạn thắp một hũ..."* (57 xem).
+
+#### 4.5.2. Tổng hợp Dữ liệu Kênh Threads (`@scentpodok`)
+
+| Hạng mục thống kê | Tháng 10/2026 (01–31/10/2026) | 90 ngày qua (24/08–21/11/2026) | Ý nghĩa đối với Chân dung Khách hàng & AI |
+| :--- | :---: | :---: | :--- |
+| **Lượt xem / Người xem** | **920** lượt xem / **760** người xem | **2.678** lượt xem / **2.127** người xem | Phạm vi tiếp cận tự nhiên chủ yếu đến từ người chưa theo dõi (2.126 / 2.127). |
+| **Tương tác / Theo dõi thực** | 12 tương tác / 0 theo dõi thực | 38 tương tác / +1 theo dõi thực | Tỷ lệ chuyển đổi sang người theo dõi & tương tác sâu vẫn còn dư địa cải thiện lớn. |
+| **Quốc gia & Địa bàn nổi bật** | Việt Nam 95,29% | Việt Nam 95,29%; TP.HCM 33,38%, Hà Nội 11,03%, Đà Nẵng 4,16%, **Phúc Lý (Hà Nội) 3,61%**, **Phùng Khoang (Hà Nội) 2,96%** | Xác nhận tập trung tại các đô thị lớn và các cụm khu vực sinh viên trọng điểm tại Hà Nội. |
+| **Độ tuổi & Giới tính** | 18–24 (42,71%), 25–34 (47,77%); Nữ 71,78% | 18–24 (42,71%), 25–34 (47,77%), 35–44 (7,22%); **Nữ 71,78%**, Nam 13,38%, Khác 14,84% | **90,48%** người xem thuộc nhóm trẻ 18–34 tuổi — khớp trực tiếp phân khúc sinh viên & người trẻ của ScentPod. |
+| **Cộng đồng quan tâm** | Book (25), Food (24), Coffee (15), Mom (14), Travel (11) | **Food (34)**, **Book (27)**, **Coffee (20)**, Mom (19), **Makeup (15)** | Mối quan tâm *Book Threads* và *Coffee Threads* khớp trực tiếp kịch bản dùng nến bàn học, đọc sách và dòng mùi Coffee Holic. |
+| **Khung giờ hoạt động (+07)** | T7 (22h–1h: 638), T6 (13h–16h: 628), T5 (13h–16h: 596) | T6 (13h–16h: 628), T5 (13h–16h: 596), T4 (13h–16h: 594) | Phù hợp lịch phát hành nội dung vào đầu giờ chiều (T4–T6) và khung đêm cuối tuần (T7). |
+
+#### 4.5.3. Ý nghĩa Thực nghiệm đối với Thiết kế AI Prompt Engineering & Kiến trúc Website
+
+1. **Xác thực Persona cho System Prompt & Bộ từ khóa NLP**: Dữ liệu Threads (90,48% tuổi 18–34, 71,78% nữ, cụm sinh viên Phúc Lý/Phùng Khoang, quan tâm sách và cà phê) cùng các bài Facebook nhiều lượt xem (*"2h sáng, deadline dí ngang ngược..."*, *"Có những góc nhỏ trong nhà mà"*) là bằng chứng định lượng củng cố cho System Prompt thân thiện sinh viên và bộ từ khóa *bàn học, ôn thi, đêm khuya, phòng nhỏ, cà phê* trong `scripts/ai_shopping_assistant.js`.
+2. **Giải quyết bài toán Conversion Gap (Lượt xem tăng nhưng Click liên kết giảm)**: Trong kỳ 01–23/11 trên Facebook, lượt xem tăng +47,3% và tương tác tăng +141,0%, nhưng **Click liên kết lại giảm -30,8% (chỉ 9 lượt)**; tương tự trên Threads có 2.127 người xem nhưng rất ít lượt theo dõi. Vì lượng truy cập chuyển về website còn hạn chế, website ScentPod ưu tiên giữ chân người dùng ngay khi vừa vào trang thông qua **AI Shopping Assistant** (gợi ý trúng nhu cầu trong 1 lượt chat, hỗ trợ thêm giỏ bằng lệnh văn bản) và **biểu mẫu Yêu cầu mua hàng tinh gọn** trên `thanh-toan.html` (bỏ bước đăng nhập rườm rà) để tối đa hóa tỷ lệ chuyển đổi trên từng lượt ghé thăm quý giá.
 
 ---
 

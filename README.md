@@ -2,8 +2,8 @@
 
 > **Dự án Bài tập lớn (BTL) / Đồ án môn học:** Phát triển Hệ thống Thương mại Điện tử & Ứng dụng Trí tuệ Nhân tạo  
 > **Đơn vị thực hiện:** Nhóm Dự án ScentPod  
-> **Thời điểm thẩm định & triển khai:** Tháng 11/2026  
-> **Trạng thái:** ✅ Đã đóng gói hoàn chỉnh, 25/25 automated tests PASS (100%), sẵn sàng chạy thử cục bộ (Zero-config).
+> **Thời điểm thẩm định & cập nhật:** Tháng 11–12/2026  
+> **Trạng thái:** ✅ Đã đóng gói hoàn chỉnh, 25/25 automated tests PASS (100%), tích hợp dữ liệu truyền thông thực tế Facebook & Threads Insights, sẵn sàng chạy thử cục bộ (Zero-config).
 
 ---
 
@@ -78,6 +78,9 @@ Nhóm nghiên cứu đã biên soạn đầy đủ tài liệu học thuật chu
 2. **Bản Báo cáo Học thuật Toàn diện v3.0 (Rigorous Academic Edition)**:
    - Định dạng Markdown: [`bao_cao_ai_prompt_engineering_v3.0.md`](./bao_cao_ai_prompt_engineering_v3.0.md)
    - Định dạng HTML: [`bao_cao_ai_prompt_engineering_v3.0.html`](./bao_cao_ai_prompt_engineering_v3.0.html)
+3. **Bộ dữ liệu Truyền thông Đa kênh Thực tế (Facebook & Threads Insights, 08–11/2026)**:
+   - Tệp dữ liệu chuẩn hóa JSON: [`data/social_insights.json`](./data/social_insights.json)
+   - *Tóm tắt thực nghiệm*: Threads `@scentpodok` đạt **2.678 lượt xem / 2.127 người xem** trong 90 ngày (24/08–21/11/2026), **90,48%** thuộc nhóm **18–34 tuổi**, **71,78% nữ**, tập trung tại TP.HCM (33,38%), Hà Nội (11,03%) cùng hai cụm sinh viên **Phúc Lý (3,61%)** và **Phùng Khoang (2,96%)**. Facebook Fanpage đạt **775 lượt xem / 82 tương tác** (tháng 10 trọn kỳ) và **803 lượt xem / 147 tương tác / 9 click liên kết** (01–23/11/2026). Dữ liệu được đối chiếu trực tiếp trong Mục 4.5 của Báo cáo BTL và Mục 9.6 của Báo cáo v3.0.
 
 ---
 
@@ -201,7 +204,8 @@ ScentPod/
 ├── bao_cao_ai_prompt_engineering_va_ai_skills_btl.html # Báo cáo học thuật BTL (Bản HTML in ấn PDF)
 │
 ├── data/
-│   └── catalog.json                              # Single Source of Truth: 4 SKU nến 50g đồng giá 85k
+│   ├── catalog.json                              # Single Source of Truth: 4 SKU nến 50g đồng giá 85k
+│   └── social_insights.json                      # Dữ liệu Facebook Insights & Threads Insights (08–11/2026)
 │
 ├── scripts/
 │   ├── server.js                                 # Máy chủ Node.js native phục vụ web, API & khóa concurrency
